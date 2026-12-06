@@ -1,0 +1,358 @@
+.timeline {
+  position: relative;
+  isolation: isolate;
+  background: #0a1226;
+  --timeline-ink: #f6f4ff;
+  --timeline-muted: #c6c7e9;
+  --timeline-light: #b8ceff;
+}
+
+.timeline-stage { position: relative; }
+.timeline-stage > :where(:not(.timeline-header)) { display: none; }
+.timeline-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 28px 24px;
+}
+.timeline-header h2 {
+  margin: 0;
+  font-family: var(--heading);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.timeline-range {
+  color: var(--timeline-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .13em;
+}
+
+.timeline.is-immersive { min-height: calc(100svh + var(--timeline-stops) * 69svh); }
+.is-immersive .timeline-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--timeline-ink);
+  background: #0b1023;
+}
+.is-immersive .timeline-stage > :where(:not(.timeline-header)) { display: block; }
+.is-immersive .timeline-header {
+  position: absolute;
+  z-index: 3;
+  inset: clamp(78px, 9svh, 108px) auto auto var(--gutter);
+  padding: 0;
+  pointer-events: none;
+}
+.is-immersive .timeline-header h2 { font-size: clamp(25px, 2.6vw, 42px); }
+
+.timeline-sky, .timeline-floor, .timeline-portals {
+  position: absolute;
+  inset: 0;
+}
+.timeline-sky {
+  background:
+    radial-gradient(ellipse at 51% 60%, #e2b3d769, transparent 51%),
+    radial-gradient(ellipse at 4% 42%, #9c50766b, transparent 62%),
+    radial-gradient(ellipse at 94% 48%, #48468da1, transparent 56%),
+    radial-gradient(ellipse at 55% 7%, #1b2558, transparent 52%),
+    linear-gradient(180deg, #090d20 3%, #171633 32%, #694666 55%, #8c6689 61%, #343153 71%, #0a1226 100%);
+}
+.timeline-sky::before, .timeline-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.timeline-sky::before {
+  background-image:
+    radial-gradient(circle at 11px 19px, #ebeaff 1px, transparent 1.8px),
+    radial-gradient(circle at 66px 51px, #9cbeff 1px, transparent 2px),
+    radial-gradient(circle at 38px 86px, #f7dcff .6px, transparent 1.6px),
+    radial-gradient(circle at 120px 41px, #fff6f6 .8px, transparent 1.8px),
+    radial-gradient(circle at 35px 123px, #c8b2fc 1px, transparent 2px);
+  background-size: 173px 153px, 119px 147px, 79px 113px, 199px 181px, 149px 167px;
+  opacity: .54;
+  mask-image: linear-gradient(#000, #000c 44%, transparent 66%);
+}
+.timeline-sky::after {
+  background:
+    radial-gradient(ellipse at 25% 54%, #e5aac56b, transparent 44%),
+    radial-gradient(ellipse at 78% 51%, #a38bcc76, transparent 40%),
+    linear-gradient(153deg, transparent 26%, #bd85c438 39%, transparent 54%);
+  filter: blur(18px);
+}
+.timeline-floor {
+  inset: 60% 0 0;
+  background:
+    radial-gradient(ellipse at 28% 1%, #d8b3df38, transparent 66%),
+    linear-gradient(180deg, transparent, #070c1da6),
+    repeating-linear-gradient(-1deg, transparent 0 13px, #bbb8e00d 15px, transparent 19px 27px);
+  mask-image: linear-gradient(transparent, #000 10%);
+  pointer-events: none;
+}
+.timeline-portals { z-index: 1; }
+.timeline-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--portal-alpha);
+}
+.timeline-gate {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 40%;
+  width: min(86vw, 1310px);
+  height: 45svh;
+  transform: translate(-50%, var(--portal-drop)) scale(var(--portal-scale));
+  transform-origin: center bottom;
+  border: solid rgb(211 225 255 / 86%);
+  border-width: 1px 1px 0;
+  box-shadow: inset 0 0 17px #879fff38, 0 0 8px #e8d6ff85, 0 0 27px #9471db85;
+}
+.timeline-gate::after {
+  content: "";
+  position: absolute;
+  inset: 100% -1px auto;
+  height: 82%;
+  border: solid rgb(204 220 255 / 52%);
+  border-width: 0 1px;
+  background: linear-gradient(90deg, #b4caff12, transparent 10% 90%, #b4caff12);
+  filter: blur(1.1px);
+  mask-image: repeating-linear-gradient(0deg, #000 0 6px, #0006 8px, #000 11px 16px),
+    linear-gradient(#0009, transparent 82%);
+  mask-composite: intersect;
+}
+.timeline-plane {
+  position: absolute;
+  z-index: 1;
+  bottom: 45%;
+  left: 50%;
+  width: min(37vw, 540px);
+  height: min(35svh, 350px);
+  transform: translate(-50%, var(--portal-drop)) scale(var(--portal-scale)) translateX(var(--portal-side));
+  transform-origin: center bottom;
+  opacity: var(--photo-alpha);
+}
+.timeline-photo, .timeline-reflection {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+.timeline-photo {
+  filter: drop-shadow(0 14px 28px #050918a6) drop-shadow(0 0 15px #ddd0ff38);
+}
+.timeline-reflection {
+  position: absolute;
+  top: calc(100% + 40px);
+  transform: scaleY(-.72);
+  transform-origin: center 42%;
+  filter: blur(1.4px) saturate(.62);
+  opacity: .26;
+  mask-image: linear-gradient(transparent 17%, #000a 64%, #000),
+    repeating-linear-gradient(2deg, #000 0 5px, #0007 6px, #000 9px 12px);
+  mask-composite: intersect;
+}
+.timeline-photo-hit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  visibility: hidden;
+  pointer-events: none;
+}
+.timeline-frame[data-active] .timeline-photo-hit { visibility: visible; pointer-events: auto; cursor: zoom-in; }
+
+.timeline-caption {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 37%;
+  padding: 20px 24px 92px;
+  text-align: center;
+  pointer-events: none;
+  background: linear-gradient(0deg, #080c1ee8, #100f2396 54%, transparent);
+}
+.timeline-current time, .milestone-copy time {
+  color: var(--timeline-light);
+  font: 500 15px/1.3 "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .19em;
+}
+.timeline-current h3 {
+  margin: 9px 0 6px;
+  font-family: var(--heading);
+  font-size: clamp(26px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: .07em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.timeline-current p { margin: 0; color: #e1d9ef; font-size: 14px; }
+.timeline-enlarge, .milestone-open {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid rgb(210 218 255 / 36%);
+  border-radius: 999px;
+  color: var(--timeline-ink);
+  background: #100e28b5;
+  font-size: 14px;
+  cursor: pointer;
+}
+.timeline-enlarge { margin-top: 14px; pointer-events: auto; }
+.timeline-enlarge:hover, .milestone-open:hover { background: #40345c; }
+.timeline-enlarge span, .milestone-open span { margin-left: 4px; }
+.is-immersive .timeline-controls {
+  display: grid;
+  grid-template-columns: 44px auto 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px 12px;
+  position: absolute;
+  z-index: 3;
+  bottom: max(19px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.timeline-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dbd4fd60;
+  border-radius: 50%;
+  color: #f6f5ff;
+  background: #191932b0;
+  cursor: pointer;
+}
+.timeline-controls button[data-step="-1"] .arrow { transform: rotate(180deg); }
+.timeline-controls button:hover:not([aria-disabled="true"]) { background: #463c68; }
+.timeline-controls button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.timeline-count {
+  color: #e6e5ff;
+  font: 500 13px/1 "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+.timeline-progress {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+}
+.timeline-progress span { flex: 1; height: 2px; border-radius: 2px; background: #cfcced42; }
+.timeline-progress span[data-reached] { background: #cdd3ff; }
+
+.milestone-list {
+  display: grid;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 28px 68px 44px;
+  list-style: none;
+}
+.is-immersive .milestone-list { display: none; }
+.milestone {
+  display: grid;
+  grid-template-columns: minmax(190px, .85fr) 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 210px;
+  padding: 16px 0 16px 22px;
+  border-left: 1px solid #a4bfff6b;
+  position: relative;
+}
+.milestone::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 28px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c5d6ff;
+  box-shadow: 0 0 13px #a4bffc8c;
+}
+.milestone-figure { margin: 0; }
+.milestone-figure img {
+  display: block;
+  width: 100%;
+  height: 235px;
+  object-fit: contain;
+  object-position: center;
+}
+.milestone-copy h3 { margin: 8px 0; font-size: 22px; }
+.milestone-copy p { margin: 0 0 12px; color: var(--timeline-muted); font-size: 14px; }
+.milestone-open { display: inline-flex; align-items: center; }
+
+.timeline-dialog {
+  width: max-content;
+  max-width: min(94vw, 1150px);
+  max-height: 94svh;
+  padding: 12px;
+  border: 1px solid #bccaff80;
+  border-radius: 12px;
+  background: #12142d;
+  color: #f6f4ff;
+  overscroll-behavior: contain;
+}
+.timeline-dialog::backdrop { background: #030613d9; backdrop-filter: blur(6px); }
+.timeline-dialog img { display: block; max-width: 100%; max-height: calc(94svh - 84px); margin: 4px auto 0; object-fit: contain; }
+.timeline-dialog-bar { display: flex; gap: 18px; align-items: center; justify-content: space-between; }
+.timeline-dialog-bar h2 { margin: 0; font-size: 16px; font-weight: 500; }
+.timeline-dialog-actions { display: flex; gap: 10px; align-items: center; }
+.timeline-dialog-actions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--timeline-light, #c6d7ff);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.timeline-dialog-bar button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #333353;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .timeline.is-immersive { min-height: calc(100svh + var(--timeline-stops) * 63svh); }
+  .is-immersive .timeline-header { inset: 83px auto auto 22px; }
+  .timeline-gate { width: 89vw; height: 42svh; }
+  .timeline-plane { width: 76vw; height: min(33svh, 290px); bottom: 44%; }
+  .timeline-caption { min-height: 38%; padding: 14px 20px 86px; }
+  .timeline-current h3 { font-size: clamp(21px, 6.2vw, 34px); letter-spacing: .04em; }
+  .timeline-current p { font-size: 13px; }
+  .timeline-enlarge { margin-top: 12px; }
+  .is-immersive .timeline-controls { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .milestone { grid-template-columns: 1fr; gap: 12px; }
+  .milestone-copy { grid-row: 1; }
+  .milestone-figure img { height: min(240px, 65vw); }
+}
+
+@media (max-height: 560px) {
+  .is-immersive .timeline-header { inset-block-start: 75px; }
+  .timeline-caption { padding-top: 8px; }
+  .timeline-current h3 { font-size: 24px; }
+  .timeline-enlarge { margin-top: 6px; }
+}
+
+@media (max-height: 460px) {
+  .timeline-plane { bottom: 50%; height: 34svh; }
+  .is-immersive .timeline-header { inset-block-start: 64px; }
+  .timeline-caption { padding-bottom: 64px; }
+  .timeline-current h3 { margin-block: 4px; font-size: 20px; }
+  .is-immersive .timeline-controls { bottom: 6px; gap: 3px 12px; }
+}
