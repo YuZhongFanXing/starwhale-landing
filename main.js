@@ -8,6 +8,8 @@ const scene = document.querySelector('.scene');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const theme = document.querySelector('.theme');
 const root = document.documentElement;
+const mobile = matchMedia('(max-width: 760px)');
+const poster = scene.querySelector('picture img');
 
 theme.addEventListener('click', () => {
   const night = root.toggleAttribute('data-night');
@@ -116,7 +118,7 @@ music.addEventListener('click', () => {
 updateMusicButton();
 if (musicEnabled) {
   listenForMusicGesture(true);
-  void playMusic();
+  if (!mobile.matches) void playMusic();
 }
 
 const panels = new Map(
@@ -127,7 +129,6 @@ const collections = document.querySelector('.orbits');
 const dive = opening.querySelector('[data-dive]');
 const handoff = document.querySelector('.dive-handoff');
 const fallbackWhale = scene.querySelector('.breach-whale');
-const mobile = matchMedia('(max-width: 760px)');
 const title = document.querySelector('h1');
 const heroCopy = document.querySelector('.hero-copy');
 const declaration = document.querySelector('.declaration-text');
@@ -302,7 +303,10 @@ function syncMotion() {
 
   opening.setAttribute('data-motion', '');
   declaration.style.setProperty('--typing-steps', String([...declaration.textContent].length));
-  loadingScene ??= import('./scene.js').then(async ({ createScene }) => {
+  loadingScene ??= poster.decode().catch(() => {}).then(() => new Promise(resolve => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(resolve, { timeout: 800 });
+    else setTimeout(resolve, 100);
+  })).then(() => import('./scene.js')).then(async ({ createScene }) => {
     renderer = await createScene(scene, title);
     renderer.setProgress(progress);
   }).catch(error => {

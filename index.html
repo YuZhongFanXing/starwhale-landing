@@ -41,14 +41,14 @@
         <div class="pinned">
           <div class="scene" aria-hidden="true">
             <div class="artwork">
-              <img class="poster" src="./art/opening-poster.webp" width="2563" height="1440" fetchpriority="high" alt="">
+              <picture><source media="(max-width: 760px)" srcset="./art/opening-mobile.webp"><img class="poster" src="./art/opening-poster.webp" width="2563" height="1440" fetchpriority="high" alt=""></picture>
             </div>
             <div class="artwork breach-fallback">
-              <img class="poster" src="./art/scene-base.webp" alt="">
+              <img class="poster" fetchpriority="low" src="./art/scene-base.webp" alt="">
               <div class="breach-clip"><img class="breach-whale" src="./art/whale.webp" alt=""></div>
-              <img class="breach-boy" src="./art/boy.webp" alt="">
+              <img class="breach-boy" fetchpriority="low" src="./art/boy.webp" alt="">
             </div>
-            <div class="artwork breach-foam"><img class="poster" src="./art/whale-splash.jpg" alt=""></div>
+            <div class="artwork breach-foam"><img class="poster" fetchpriority="low" src="./art/whale-splash.jpg" alt=""></div>
             <div class="artwork resting-whale"><img src="./art/whale.webp" alt=""></div>
             <div class="night"></div>
             <div class="scene-shade"></div>

@@ -48,7 +48,7 @@ body { overflow: hidden; overscroll-behavior: none; }
     height: auto;
     opacity: .84;
     background: linear-gradient(180deg, #0a243cc2, #10426248 44%, #081b2ded 74%),
-      url("./art/scene-base.webp") center / cover;
+      url("./art/opening-mobile.webp") center / cover;
     filter: blur(16px);
     scale: 1.08;
   }

@@ -63,7 +63,7 @@ const frames = photos.map(([name, title], index) => {
   frame.setAttribute('aria-label', title);
   frame.classList.toggle('film-frame-qr', index === qr);
   const thumbnail = new Image();
-  thumbnail.src = name === 'home' ? homeStill : asset(name);
+  thumbnail.dataset.src = name === 'home' ? homeStill : asset(name);
   if (portraitFraming[name]) thumbnail.style.objectPosition = portraitFraming[name];
   thumbnail.alt = '';
   thumbnail.draggable = false;
@@ -245,10 +245,22 @@ reducedMotion.addEventListener('change', () => {
   if (!pointer && reducedMotion.matches) stopMotion();
 });
 select(0);
+function loadFilmImages() {
+  for (const img of trackElement.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+}
+document.querySelector('#about').addEventListener('chapter:shown', loadFilmImages);
+
 export function prepareHomeFrame(url) {
   capturedHome = url || homeStill;
   const index = photos.length - 1;
-  for (const img of frames[index].querySelectorAll('img')) img.src = capturedHome;
+  for (const img of frames[index].querySelectorAll('img')) {
+    img.src = capturedHome;
+    delete img.dataset.src;
+  }
+  loadFilmImages();
   stopMotion();
   rotation = -index * angleStep;
   resize(stage.clientWidth, stage.clientHeight);
