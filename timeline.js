@@ -96,7 +96,8 @@ function easeStops(position) {
 }
 
 function render(value) {
-  const position = easeStops(clamp(value) * last);
+  const rawPosition = clamp(value) * last;
+  const position = reducedMotion.matches ? Math.round(rawPosition) : easeStops(rawPosition);
   const active = Math.round(position);
   for (const [index, entry] of entries.entries()) {
     const depth = index - position;
@@ -126,13 +127,13 @@ function render(value) {
 }
 
 function updateScroll() {
-  if (reducedMotion.matches || timeline.hidden || !travel) return;
+  if (timeline.hidden || !travel) return;
   position = clamp(timeline.scrollTop / travel);
   render(position);
 }
 
 function fitTimeline() {
-  if (timeline.hidden || reducedMotion.matches) return;
+  if (timeline.hidden) return;
   goal = null;
   travel = timeline.scrollHeight - timeline.clientHeight;
   timeline.scrollTo({top: position * travel, behavior: 'instant'});
@@ -140,9 +141,9 @@ function fitTimeline() {
 }
 
 function move(step) {
-  if (reducedMotion.matches || !travel) return;
+  if (!travel) return;
   goal = clamp((goal ?? selected) + step, 0, last);
-  timeline.scrollTo({top: travel * goal / last, behavior: 'smooth'});
+  timeline.scrollTo({top: travel * goal / last, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
 }
 
 for (const button of [previous, next]) {
@@ -152,7 +153,7 @@ for (const button of [previous, next]) {
 }
 enlarge.addEventListener('click', () => viewOriginal(entries[selected]));
 timeline.addEventListener('keydown', event => {
-  if (reducedMotion.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   move(event.key === 'ArrowLeft' ? -1 : 1);
@@ -164,17 +165,8 @@ for (const type of ['wheel', 'touchstart']) {
   timeline.addEventListener(type, () => { goal = null; }, {passive: true});
 }
 
-function configure() {
-  timeline.classList.toggle('is-immersive', !reducedMotion.matches);
-  if (!reducedMotion.matches) {
-    fitTimeline();
-  } else if (!timeline.hidden) {
-    timeline.scrollTo({top: 0, behavior: 'instant'});
-  }
-}
-
 timeline.addEventListener('journey:entry', () => { position = 0; fitTimeline(); });
 timeline.addEventListener('chapter:shown', fitTimeline);
 new ResizeObserver(fitTimeline).observe(timeline);
-reducedMotion.addEventListener('change', configure);
-configure();
+reducedMotion.addEventListener('change', fitTimeline);
+fitTimeline();
