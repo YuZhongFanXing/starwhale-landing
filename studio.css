@@ -1,0 +1,66 @@
+.studio,.deck .dive-handoff {
+  background: radial-gradient(ellipse at 76% -19%, #79b7b4 0%, #245960 24%, transparent 59%),linear-gradient(113deg,#091d28 13%,#12343e 70%,#0c242f);
+}
+.studio {position:relative;isolation:isolate;height:100%;overflow:auto;padding:clamp(94px,16svh,160px) var(--gutter) 36px;color:#eff8f4}
+.studio::before,.deck .dive-handoff::before {content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from 147deg at 82% -12%,transparent 0deg,#acd9c71c 6deg,transparent 12deg,#bcfff310 20deg,transparent 32deg);animation:surface-light 13s ease-in-out infinite alternate}
+@keyframes surface-light {to{opacity:.43;transform:scaleX(.97)}}
+.studio-title,.studio-layout {position:relative;max-width:1536px;margin:auto}
+.studio-title h2 {margin:0;font:500 clamp(36px,4vw,68px)/1.12 var(--heading);letter-spacing:.04em}
+.studio-layout {display:grid;grid-template-columns:minmax(160px,26%) minmax(0,1fr);column-gap:6%;align-items:start;margin-top:32px}
+.studio-list {display:grid;align-content:start}
+.studio-list button,.studio-picker {background:none;color:#b7d0cf;border:0;font:inherit;cursor:pointer;text-align:left}
+.studio-list button {display:flex;align-items:center;min-height:49px;border-bottom:1px solid #accfc52b}
+.studio-list button::before {content:"";width:0;height:1px;background:#a9ead8;transition:width .25s,margin .25s}
+.studio-list button[aria-pressed=true] {color:white}
+.studio-list button[aria-pressed=true]::before {width:22px;margin-right:12px}
+.studio-list button:hover {color:white}
+.studio-projects {grid-column:2;grid-row:1/4;min-width:0}
+.studio-project {display:block;color:inherit}
+.studio-preview {height:clamp(170px,44svh,550px);display:grid;place-items:center;background:#05171fc7;border:1px solid #bdede326}
+.studio-preview img {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.studio-card {animation:studio-in .32s ease-out both}
+@keyframes studio-in {from{opacity:0}}
+.studio-card h3 {font:500 clamp(23px,2.2vw,36px)/1.25 var(--heading);margin:20px 0 8px}
+.studio-card h3 span {font-size:.6em;color:#acd2c9}
+.studio-card p {color:#c4d9d9;margin:0 0 16px;line-height:1.6}
+.studio-open,.studio-source,.studio-hub {font-size:13px;color:#b8e1d6;text-decoration:underline;text-underline-offset:4px}
+.studio-hub {margin-top:28px}.studio-picker {display:none}
+.deck .dive-handoff {opacity:1;clip-path:polygon(0 calc(var(--waterline,103%) + 1%),22% var(--waterline,103%),52% calc(var(--waterline,103%) + 1.6%),80% var(--waterline,103%),100% calc(var(--waterline,103%) + 1%),100% 100%,0 100%)}
+.deck .dive-handoff::after {content:"";position:absolute;left:0;right:0;top:var(--waterline);height:3%;background:linear-gradient(#d5f5e7aa,transparent);filter:blur(3px);backdrop-filter:blur(2px)}
+.deck .dive-handoff i,.deck .dive-handoff i+i {width:6px;height:6px;border:1px solid #d2ffeb80;box-shadow:inset 1px 1px 2px #d6ffeb60;left:32%;top:78%;transform:translateY(calc(-62vh * var(--depth)));opacity:calc(1 - var(--depth))}
+.deck .dive-handoff i+i {left:67%;top:91%;width:10px;height:10px}
+.opening[data-diving] .scene .resting-whale {opacity:1}
+.opening[data-diving] .resting-whale img {transform-origin:68% 54%;transform:translate(calc(-16% * var(--descent)),calc(74% * var(--descent))) rotate(calc(-24deg * var(--descent))) scale(calc(1 - .18 * var(--descent)))}
+.opening[data-diving] .scene {
+  transform-origin:24% 79%;
+  transform:translate(calc(6% * var(--pursuit,0)),calc(-13% * var(--pursuit,0)));
+  scale:calc(1 + .11 * var(--camera) + .34 * var(--pursuit,0));
+}
+@media(max-width:760px){
+  .studio {padding-top:88px}
+  .studio-layout {display:flex;flex-direction:column;align-items:stretch;gap:14px;margin-top:14px}
+  .studio-picker {display:block;width:max-content;min-height:44px}
+  .studio-picker[aria-expanded=false]+.studio-list {display:none}
+  .studio-preview {height:clamp(160px,34svh,360px)}
+  .studio-hub {margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.studio::before,.deck .dive-handoff::before {animation:none}.studio-card {animation-duration:.12s}}
+.submerged-whale {position:absolute;width:36%;left:calc(24% + 42% * var(--depth));top:calc(61% - 43% * var(--depth));transform:scale(calc(1 - .8 * var(--depth))) rotate(-12deg);opacity:calc(.52 - .44 * var(--depth));filter:brightness(.37) saturate(.46);pointer-events:none}
+.studio::after {content:"";position:absolute;z-index:-1;pointer-events:none;left:66%;top:18%;width:36%;aspect-ratio:1184/796;background:url('./art/whale.webp') center/contain no-repeat;transform:scale(.2) rotate(-12deg);opacity:.08;filter:brightness(.37) saturate(.46)}
+.studio {overflow-x:hidden}
+.studio,.deck .dive-handoff {
+  background: radial-gradient(ellipse at 18% -26%,#caf0e8 0%,#76cad8 17%,transparent 55%),linear-gradient(163deg,#5096aa,#19536b 38%,#102f46 72%,#0b2638);
+}
+.studio::before,.deck .dive-handoff::before {inset:0 0 auto;height:32%;background:url('./art/studio-water.webp') center top/cover;transform:scaleY(-1);mask-image:linear-gradient(transparent,#0008 72%,#000c);animation:sea-shimmer 12s ease-in-out infinite alternate}
+@keyframes sea-shimmer {to{background-position:55% 55%;opacity:.72}}
+[data-night] :is(.studio,.deck .dive-handoff){background:radial-gradient(ellipse at 18% -20%,#527e97,transparent 57%),linear-gradient(150deg,#25455d,#0b1d34 72%)}
+[data-night] :is(.studio,.deck .dive-handoff)::before {filter:brightness(.43) saturate(.75)}
+.sea-tracking {position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;visibility:hidden}
+.sea-tracking[data-active]{visibility:visible}
+.opening[data-diving] .scene .resting-whale {visibility:hidden}
+.deck .dive-handoff .submerged-whale {display:none}
+.studio::after {left:21%;top:26%;width:13%;transform:translate(-50%,-50%);opacity:.42;filter:brightness(.62)}
+[data-chapter=projects] .deck .dive-handoff[data-visible] .submerged-whale {display:block;left:21%;top:26%;width:13%;transform:translate(-50%,-50%);opacity:.42;filter:brightness(.62)}
+@media(prefers-reduced-motion:reduce){.studio::before,.deck .dive-handoff::before{animation:none}}
+@keyframes distant-glide {0%,100%{translate:0 0}50%{translate:-.6vw -.35vh}}
+@media(prefers-reduced-motion:no-preference){.studio::after {animation:distant-glide 9s ease-in-out infinite}}

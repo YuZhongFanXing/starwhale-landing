@@ -72,58 +72,59 @@
         </div>
       </section>
 
-      <div class="dive-handoff" aria-hidden="true"><i></i><i></i></div>
+      <div class="dive-handoff" aria-hidden="true"><img class="submerged-whale" src="./art/whale.webp" alt=""><i></i><i></i></div>
       <div class="orbits">
 
-        <section id="projects" class="orbit-tech" aria-labelledby="projects-title" tabindex="-1">
+        <section id="projects" class="studio" aria-labelledby="projects-title" tabindex="-1">
 
-          <header class="orbit-heading"><h2 id="projects-title">灵感创作</h2></header>
-          <div class="orbit-map">
-            <div class="orbit-nodes" aria-label="选择作品">
+          <header class="studio-title"><h2 id="projects-title">灵感创作</h2></header>
+          <div class="studio-layout">
+            <button class="studio-picker" type="button" aria-expanded="false" aria-controls="studio-list">选择作品 ﹀</button>
+            <div id="studio-list" class="studio-list" aria-label="选择作品">
               <button type="button" data-select-project="wechat">排版工作台</button>
-              <button type="button" data-select-project="particles" aria-pressed="true">粒子宇宙</button>
+              <button type="button" data-select-project="particles" aria-pressed="false">粒子宇宙</button>
               <button type="button" data-select-project="zemax">Zemax-agent</button>
               <button type="button" data-select-project="math">数学资料库</button>
             </div>
-            <div class="orbit-projects" aria-live="polite">
-<article class="orbit-card" data-project="wechat">
-  <a class="orbit-project" href="https://github.com/YuZhongFanXing/WeChat" target="_blank" rel="noopener">
-    <div class="orbit-preview"><img src="./art/orbits/wechat.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true">⌘ Markdown → SVG</span></div>
+            <div class="studio-projects" aria-live="polite">
+<article class="studio-card" data-project="wechat">
+  <a class="studio-project" href="https://github.com/YuZhongFanXing/WeChat" target="_blank" rel="noopener">
+    <div class="studio-preview"><img src="./art/orbits/wechat.webp" alt="" decoding="async"></div>
     <h3>公众号排版工作台 <span aria-hidden="true">↗</span></h3>
     <p>输入 Markdown，生成交互式 SVG 和 CSS，支持多种主题</p>
-    <span class="orbit-open">打开作品 ↗</span>
+    <span class="studio-open">打开作品 ↗</span>
   </a>
 
 </article>
-<article class="orbit-card" data-project="zemax">
-  <a class="orbit-project" href="https://github.com/YuZhongFanXing/Zemax-agent" target="_blank" rel="noopener">
-    <div class="orbit-preview"><img src="./art/orbits/zemax.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true"></span></div>
+<article class="studio-card" data-project="zemax">
+  <a class="studio-project" href="https://github.com/YuZhongFanXing/Zemax-agent" target="_blank" rel="noopener">
+    <div class="studio-preview"><img src="./art/orbits/zemax.webp" alt="" decoding="async"></div>
     <h3>Zemax-agent <span aria-hidden="true">↗</span></h3>
     <p>输入光学图纸，Agent 自动完成光学建模</p>
-    <span class="orbit-open">打开作品 ↗</span>
+    <span class="studio-open">打开作品 ↗</span>
   </a>
 
 </article>
-<article class="orbit-card" data-project="math">
-  <a class="orbit-project" href="https://github.com/YuZhongFanXing/SWJTU-MATH" target="_blank" rel="noopener">
-    <div class="orbit-preview"><img src="./art/orbits/math.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true">∫　∇　Σ</span></div>
+<article class="studio-card" data-project="math">
+  <a class="studio-project" href="https://github.com/YuZhongFanXing/SWJTU-MATH" target="_blank" rel="noopener">
+    <div class="studio-preview"><img src="./art/orbits/math.webp" alt="" decoding="async"></div>
     <h3>SWJTU-MATH 数学资料库 <span aria-hidden="true">↗</span></h3>
     <p>整理数学学院专业课历年真题，在学院广为流传</p>
-    <span class="orbit-open">打开作品 ↗</span>
+    <span class="studio-open">打开作品 ↗</span>
   </a>
 
 </article>
-<article class="orbit-card" data-project="particles">
-  <a class="orbit-project" href="https://yuzhongfanxing.github.io/particle-universe/" target="_blank" rel="noopener">
-    <div class="orbit-preview"><img src="./art/orbits/particles.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true"></span><canvas aria-hidden="true"></canvas></div>
+<article class="studio-card" data-project="particles">
+  <a class="studio-project" href="https://yuzhongfanxing.github.io/particle-universe/" target="_blank" rel="noopener">
+    <div class="studio-preview"><img src="./art/orbits/particles.webp" alt="" decoding="async"></div>
     <h3>星辰大海视觉盛宴 <span aria-hidden="true">↗</span></h3>
     <p>3D 粒子模拟宇宙星空，呈现流动、飘散与引力聚集</p>
-    <span class="orbit-open">打开作品 ↗</span>
+    <span class="studio-open">打开作品 ↗</span>
   </a>
-  <a class="orbit-source" href="https://github.com/YuZhongFanXing/particle-universe" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+  <a class="studio-source" href="https://github.com/YuZhongFanXing/particle-universe" target="_blank" rel="noopener">GitHub 源码 ↗</a>
 </article>
             </div>
-            <a class="orbit-hub" href="https://github.com/YuZhongFanXing" rel="noopener" target="_blank">YuZhongFanXing · 全部灵感仓库 ↗</a>
+            <a class="studio-hub" href="https://github.com/YuZhongFanXing" rel="noopener" target="_blank">YuZhongFanXing · 全部灵感仓库 ↗</a>
           </div>
         </section>
         <section id="about" class="orbit-life" aria-labelledby="about-title" tabindex="-1">

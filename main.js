@@ -1,3 +1,5 @@
+import { createCrossing } from './crossing.js';
+import './studio.css';
 import { entrance } from './entrances.js';
 import { animate, stagger } from 'motion';
 import { cue, divePose } from './whale-motion.js';
@@ -149,7 +151,6 @@ const navigation = [...document.querySelectorAll('.toolbar a[href^="#"]')];
 const collections = document.querySelector('.orbits');
 const dive = opening.querySelector('[data-dive]');
 const handoff = document.querySelector('.dive-handoff');
-const fallbackWhale = scene.querySelector('.breach-whale');
 const title = document.querySelector('h1');
 const heroCopy = document.querySelector('.hero-copy');
 const declaration = document.querySelector('.declaration-text');
@@ -162,8 +163,12 @@ let titleAnimation;
 let progress = 0;
 let diveFrame;
 let handoffAnimation;
+let rising = false;
+const crossing = createCrossing(handoff, opening);
 
 function stopDive() {
+  rising = false;
+  crossing.canvas.removeAttribute("data-active");
   cancelAnimationFrame(diveFrame);
   diveFrame = undefined;
   dive.removeAttribute('aria-disabled');
@@ -216,6 +221,28 @@ document.addEventListener('click', event => {
   const id = link.hash.slice(1);
   if (!panels.has(id)) return;
   event.preventDefault();
+  if (diveFrame !== undefined) return;
+  if (chapter === 'projects' && id === 'home') {
+    if (reducedMotion.matches) return navigate('home');
+    const panel = panels.get('projects');
+    const controller = new AbortController();
+    if (transition) return;
+    transition = controller;
+    const fade = panel.animate([{opacity:1},{opacity:0}], {duration:220});
+    handoff.setAttribute('data-visible','');
+    handoff.style.setProperty('--waterline','-5%');
+    handoff.style.setProperty('--depth','1');
+    handoff.style.zIndex = '0';
+    fade.finished.then(() => {
+      handoff.style.zIndex = '';
+      transition = undefined;
+      if (controller.signal.aborted) return;
+      navigate('home');
+      rising = true;
+      playCrossing();
+    });
+    return;
+  }
   if (link.closest('.home-links')) {
     if (transition || diveFrame !== undefined) return;
     if (id === 'projects') return startDive();
@@ -256,23 +283,25 @@ function animateTitle() {
 
 function setProgress(value) {
   progress = value;
-  renderer?.setProgress(value);
-  opening.style.setProperty('--story-fade', String(cue(value, 0, .18)));
-  opening.style.setProperty('--scene-exit', String(cue(value, .89, 1)));
-  const crest = cue(value, .73, .83) * (1 - cue(value, .89, .99));
-  opening.style.setProperty('--splash-crest', String(crest));
-  opening.style.setProperty('--foam-settle', (cue(value, .85, 1) * 4) + '%');
-  if (opening.hasAttribute('data-diving')) {
-    handoff.toggleAttribute('data-visible', value >= .81);
-    handoff.style.setProperty('--handoff-opacity', cue(value, .81, 1));
-    handoff.style.setProperty('--handoff-progress', cue(value, .81, 1));
-  }
+  opening.style.setProperty('--story-fade', rising ? 1-cue(value,.79,1) : cue(value,0,.25));
+  const breach = rising ? 0 : Math.min(1, value / .68);
+  renderer?.setProgress(breach);
   if (scene.hasAttribute('data-fallback-dive')) {
-    const pose = divePose(value, mobile.matches);
-    fallbackWhale.style.left = ((1155 + pose.liftX) / 2563 * 100) + '%';
-    fallbackWhale.style.top = ((535 + pose.liftY) / 1440 * 100) + '%';
-    fallbackWhale.style.transform = 'translate(-43.5%, -41.6%) rotate(' + pose.divePitch + 'rad) scale(' + pose.size + ')';
+    const pose = divePose(breach, matchMedia('(max-width:760px)').matches);
+    const whale = scene.querySelector('.breach-whale');
+    whale.style.left = (1155 + pose.liftX) / 2563 * 100 + '%';
+    whale.style.top = (535 + pose.liftY) / 1440 * 100 + '%';
+    whale.style.transform = 'translate(-43.5%, -41.6%) rotate(' + pose.divePitch + 'rad) scale(' + pose.size + ')';
   }
+  const pursuit = rising ? 0 : cue(value,.31,.57);
+  opening.style.setProperty('--pursuit', pursuit);
+  opening.style.setProperty('--camera', rising ? 1-cue(value,.59,1) : pursuit);
+  if (opening.hasAttribute('data-diving')) {
+    handoff.setAttribute('data-visible','');
+    if (rising || value >= .48) crossing.draw(rising ? value : (value - .48) / .52,rising,breach);
+    else handoff.style.setProperty('--waterline','105%');
+  } else handoff.removeAttribute('data-visible');
+
 }
 
 function enterProjects(reveal = false) {
@@ -282,9 +311,10 @@ function enterProjects(reveal = false) {
   const projects = panels.get('projects');
   projects.setAttribute('data-revealing', '');
   handoff.setAttribute('data-visible', '');
-  handoff.style.setProperty('--handoff-opacity', '1');
+  handoff.style.setProperty('--waterline', '-5%');
+  handoff.style.setProperty('--depth', '1');
   const animation = handoff.animate([{ opacity: 1 }, { opacity: 0 }], {
-    duration: 780, easing: 'ease-out', fill: 'forwards',
+    duration: 360, easing: 'ease-out', fill: 'forwards',
   });
   handoffAnimation = animation;
   animation.onfinish = () => {
@@ -302,13 +332,22 @@ function startDive() {
     return;
   }
 
+  playCrossing();
+}
+
+function playCrossing() {
+  scene.toggleAttribute('data-fallback-dive', !rising && scene.dataset.renderer !== 'webgl');
+  crossing.measure();
+  crossing.canvas.setAttribute('data-active','');
   dive.setAttribute('aria-disabled', 'true');
   opening.setAttribute('data-diving', '');
-  scene.toggleAttribute('data-fallback-dive', scene.dataset.renderer !== 'webgl');
+
+  setProgress(0);
   const began = performance.now();
   const run = time => {
-    setProgress(Math.min(1, (time - began) / 5100));
+    setProgress(Math.min(1, (time - began) / (rising ? 3000 : 4750)));
     if (progress < 1) diveFrame = requestAnimationFrame(run);
+    else if (rising) stopDive();
     else enterProjects(true);
   };
   diveFrame = requestAnimationFrame(run);
@@ -318,7 +357,7 @@ function syncMotion() {
   if (reducedMotion.matches) {
     titleAnimation?.complete();
     opening.removeAttribute('data-motion');
-    if (diveFrame !== undefined) enterProjects();
+    if (diveFrame !== undefined) rising ? stopDive() : enterProjects();
     return;
   }
 
@@ -329,7 +368,7 @@ function syncMotion() {
     else setTimeout(resolve, 100);
   })).then(() => import('./scene.js')).then(async ({ createScene }) => {
     renderer = await createScene(scene, title);
-    renderer.setProgress(progress);
+
   }).catch(error => {
     scene.dataset.renderer = 'poster';
     console.warn('动态场景不可用，已切换为原画。', error);
