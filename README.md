@@ -1,36 +1,37 @@
 # 奔赴属于我的星辰大海
 
-## 本地预览
+一个以鲸与星海为起点的个人主页，收录创作项目、照片和旅程。
 
-构建后的网页位于 `dist/`。在项目目录打开终端，运行以下命令，再以浏览器打开 [本地预览](http://127.0.0.1:8765/dist/)。
+[在线访问 · GitHub Pages](https://yuzhongfanxing.github.io/starwhale-landing/)
 
-```powershell
-python -m http.server 8765 --bind 127.0.0.1
+## 浏览网站
+
+首页左侧有三个入口，进入后可点击左上角「返回首页」。
+
+- **灵感创作**从随鲸入水的动画进入作品页，可以切换查看不同项目。
+- **了解我**用快门拍下当前首页画面，再拉远到一条弯曲的椭圆胶片环。胶片落定后可以拖动浏览，或用下方按钮切换和查看大图。
+- **旅程**跟随白色纸飞机飞入时光隧道。进入后可以滚动、使用上下一条按钮或按左右方向键浏览，点击「查看原图」可放大照片。
+
+右上角提供昼夜切换和《星辰大海》播放控件。浏览器拦截自动播放时，背景音乐会在首次互动后尝试播放。系统开启「减少动态效果」时，可以直接进入各栏目，旅程使用纵向时间轴。
+
+## 本地开发
+
+使用 Node.js 24，在项目目录运行以下命令，然后打开终端显示的地址。
+
+```sh
+npm ci
+npm run dev
 ```
 
-## 修改网页
+运行 `npm run build` 生成 `dist/`，再用 `npm run preview` 预览构建产物。
 
-首屏和栏目结构位于 `index.html`，版式位于 `styles.css`。`main.js` 负责页面、音乐和滚动，`scene.js` 负责 WebGL 场景，鲸鱼和少年的网格、水面及粒子由 `rig.js`、`water.js` 和 `atmosphere.js` 分别绘制。
+## 项目结构
 
-使用 Node.js 24，在项目目录运行：
+- `index.html` 定义首页与各栏目，`main.js` 管理导航、随鲸入水和背景音乐。
+- `scene.js` 使用 PixiJS 绘制首页场景，`entrances.js` 实现快门与纸飞机转场。
+- `film-reel.js` 与 `film-track.js` 管理胶片照片及曲面布局，`timeline.js` 管理旅程交互。
+- 照片位于 `art/orbits/`，旅程素材位于 `art/journey/`。
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
-```
+## 部署
 
-开发预览使用终端打印的地址。退出开发服务后运行 `npm.cmd run build` 更新 `dist/`。
-
-## 首屏操作
-
-鼠标划过水面会激起细波，点击或轻触会产生较强的波纹。点到少年会触发光环。双击或快速双点场景会召唤海豚，首屏闲置约 12 秒会出现鲸鸣光波。向下滚动可观看巨鲸穿云，再进入正文。右上角提供昼夜切换和《星辰大海》播放控件。
-
-《星辰大海》默认尝试有声循环播放。浏览器拦截时，在访客首次点击或轻触页面后开始播放。右上角可以手动关闭或重新开启，设置会随刷新保留。
-
-## 旅程
-
-顶部「旅程」直达时间轴。滚动、点击上一条或下一条，或在时间轴控件聚焦时按左右方向键，可以切换九段经历。点击图片可以查看原图，按 Esc 关闭。系统开启「减少动态效果」时，页面使用纵向时间轴。日期和文字在 `index.html` 中维护，原图和预览位于 `art/journey/`。
-
-## 设计参考
-
-首屏由 Motion 编排滚动，由 PixiJS 绘制二维场景。排版参考 AI Design Skills 的间距和文字规则。 [Motion](https://github.com/motiondivision/motion) · [PixiJS](https://github.com/pixijs/pixijs) · [AI Design Skills](https://github.com/elayadesign/ai-design-skills)
+GitHub Actions 在推送到 `main` 后构建网站，并将 `dist/` 发布到 GitHub Pages。可在仓库的 [Actions](https://github.com/YuZhongFanXing/starwhale-landing/actions) 查看部署进度。
