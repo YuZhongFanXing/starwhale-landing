@@ -62,7 +62,7 @@ function showMusicError() {
 }
 
 soundtrack.addEventListener('playing', () => {
-  if (!musicEnabled) {
+  if (!musicEnabled || document.hidden) {
     soundtrack.pause();
     return;
   }
@@ -74,6 +74,7 @@ soundtrack.addEventListener('error', () => {
 });
 
 async function playMusic() {
+  if (document.hidden) return;
   const attempt = ++musicAttempt;
   musicFailed = false;
   musicStatus.hidden = true;
@@ -113,6 +114,26 @@ music.addEventListener('click', () => {
     musicStatus.hidden = true;
     updateMusicButton();
   }
+});
+
+function pauseBackgroundMusic() {
+  musicAttempt++;
+  soundtrack.pause();
+}
+
+function resumeVisibleMusic() {
+  if (!document.hidden && musicEnabled && !musicFailed && soundtrack.hasAttribute('src') && soundtrack.paused) {
+    void playMusic();
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseBackgroundMusic();
+  else resumeVisibleMusic();
+});
+window.addEventListener('pagehide', pauseBackgroundMusic);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) resumeVisibleMusic();
 });
 
 updateMusicButton();
