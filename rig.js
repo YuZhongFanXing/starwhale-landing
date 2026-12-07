@@ -73,21 +73,22 @@ export function createRig(texture, bounds, kind) {
   mesh.autoUpdate = false;
   const positionBuffer = mesh.geometry.getBuffer('aPosition');
 
-  function poseWhale(time, { x, y, liftX, liftY, effort }) {
+  function poseWhale(time, { x, y, liftX, liftY, effort, divePitch, stillness, facing, size, arch, strokePhase }) {
     const phase = time * 1.08;
-    const glide = Math.sin(phase);
-    const pitch = .026 * glide + .055 * x - .032 * y + .12 * effort;
+    const motion = 1 - stillness;
+    const glide = Math.sin(phase) * motion;
+    const pitch = .026 * glide + .055 * x - .032 * y + .12 * effort + divePitch;
     const pitchSin = Math.sin(pitch);
     const pitchCos = Math.cos(pitch);
-    const forwardFin = Math.sin(phase - .68) * (25 + 13 * effort);
-    const rearFin = Math.sin(phase - 1.03) * (18 + 8 * effort);
+    const forwardFin = Math.sin(phase - .68) * (25 + 13 * effort) * motion;
+    const rearFin = Math.sin(phase - 1.03) * (18 + 8 * effort) * motion;
     const centerX = 1155 + liftX + glide * 8 + x * 9 - bounds.x;
-    const centerY = 535 + liftY + Math.sin(phase + .44) * 16 + y * 6 - bounds.y;
+    const centerY = 535 + liftY + Math.sin(phase + .44) * 16 * motion + y * 6 - bounds.y;
 
     for (let index = 0; index < weights.length; index++) {
       const vertex = weights[index];
       const stroke = phase - .45 - 1.62 * vertex.tail;
-      const bend = vertex.tail * (.16 + .06 * effort) * Math.sin(stroke);
+      const bend = vertex.tail * (.16 + .06 * effort) * (Math.sin(stroke) * motion + Math.sin(strokePhase - 1.8 * vertex.tail) * stillness);
       const bendSin = Math.sin(bend);
       const bendCos = Math.cos(bend);
       const tailX = vertex.x - 1472;
@@ -96,8 +97,9 @@ export function createRig(texture, bounds, kind) {
       const torsoY = 738 + tailX * bendSin + tailY * bendCos;
       const wingX = rearFin * vertex.lowerFin;
       const wingY = forwardFin * vertex.upperFin;
-      const localX = torsoX + wingX - 1155;
-      const localY = torsoY + wingY + vertex.spine * Math.sin(phase - .60) * 10 - 535;
+      const localX = (torsoX + wingX - 1155) * facing * size;
+      const bodyCurve = arch * ((vertex.x - 1155) / 560) ** 2;
+      const localY = (torsoY + wingY + bodyCurve + vertex.spine * Math.sin(phase - .60) * 10 * motion - 535) * size;
       vertices[index * 2] = centerX + localX * pitchCos - localY * pitchSin;
       vertices[index * 2 + 1] = centerY + localX * pitchSin + localY * pitchCos;
     }
@@ -124,9 +126,9 @@ export function createRig(texture, bounds, kind) {
     }
   }
 
-  function pose(time, { x = 0, y = 0, liftX = 0, liftY = 0, effort = 0, attention = 0 } = {}) {
+  function pose(time, { x = 0, y = 0, liftX = 0, liftY = 0, effort = 0, attention = 0, divePitch = 0, stillness = 0, facing = 1, size = 1, arch = 0, strokePhase = 0 } = {}) {
     if (isWhale) {
-      poseWhale(time, { x, y, liftX, liftY, effort });
+      poseWhale(time, { x, y, liftX, liftY, effort, divePitch, stillness, facing, size, arch, strokePhase });
     } else {
       poseBoy(time, { x, attention });
     }

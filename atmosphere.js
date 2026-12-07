@@ -384,6 +384,7 @@ export function createAtmosphere() {
     updateDust(state.pointer, state.velocity, state.night, state.dt);
     updateContour(state.whale, center, state.night);
     updateTailTrail(state.whale, state.progress, state.velocity);
+    tailTrail.alpha = 1 - state.departure;
     updatePointerTrail(state.pointer);
     updateActiveEffects();
     updateDolphins(center, state.night);

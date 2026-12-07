@@ -1,0 +1,116 @@
+body { overflow: hidden; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+.deck { position: relative; height: 100svh; overflow: clip; }
+.deck > :is(.opening, .orbits, .timeline) { position: absolute; inset: 0; }
+.deck section:focus { outline: none; }
+.opening[data-motion] { min-height: 0; }
+.deck .pinned { position: relative; height: 100%; min-height: 0; }
+.deck .hero-footer { justify-content: flex-end; }
+.hero-link { cursor: pointer; }
+.opening[data-diving] .hero-copy { pointer-events: none; }
+
+.breach-fallback { display: none; }
+.scene[data-fallback-dive] .breach-fallback { display: block; }
+.scene[data-fallback-dive] .scene-renderer { visibility: hidden; }
+.breach-clip { position: absolute; inset: 0; clip-path: inset(0 0 11.1%); }
+.breach-whale {
+  position: absolute;
+  width: 46.2%;
+  transform-origin: 43.5% 41.6%;
+}
+.breach-boy { position: absolute; left: 38.24%; top: 60.21%; width: 22.08%; }
+.breach-foam img { translate: 0 var(--foam-settle, 0%); }
+.breach-foam {
+  z-index: 2;
+  opacity: var(--splash-crest, 0);
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 65%, #000 89%),
+    radial-gradient(ellipse 32% 35% at 12% 84%, #000 32%, transparent 93%);
+}
+[data-chapter="projects"] .orbit-tech { animation: arrive .62s var(--ease) both; }
+@keyframes arrive { from { opacity: 0; } }
+
+.timeline {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.timeline.is-immersive { min-height: 0; scrollbar-width: none; }
+.is-immersive .timeline-track { min-height: calc(100svh + var(--timeline-stops) * 69svh); }
+.is-immersive .timeline-stage { height: 100svh; }
+.timeline:not(.is-immersive) .timeline-header { padding-top: 88px; }
+
+@media (max-width: 760px) {
+  .is-immersive .timeline-track { min-height: calc(100svh + var(--timeline-stops) * 63svh); }
+  .deck .pinned { overflow: hidden; }
+  .deck .pinned::before {
+    inset: 0;
+    height: auto;
+    opacity: .84;
+    background: linear-gradient(180deg, #0a243cc2, #10426248 44%, #081b2ded 74%),
+      url("./art/scene-base.webp") center / cover;
+    filter: blur(16px);
+    scale: 1.08;
+  }
+  .deck .scene {
+    position: absolute;
+    inset: 42% auto auto 50%;
+    width: 116%;
+    height: auto;
+    margin: 0;
+    aspect-ratio: 2563 / 1440;
+    translate: -50% -50%;
+    mask-image: linear-gradient(transparent, #000 9% 89%, transparent);
+  }
+  .deck .hero-copy {
+    position: absolute;
+    inset: auto 0 max(88px, 14svh);
+    margin: 0 var(--gutter);
+  }
+  .deck .hero-footer {
+    position: absolute;
+    inset: auto var(--gutter) 0;
+    justify-content: flex-start;
+    margin: 0;
+  }
+}
+@media (max-width: 359px) {
+  .navigation a { padding-inline: 6px; }
+}
+@media (max-height: 560px) and (max-width: 760px) {
+  .deck .scene { inset-block-start: 40%; width: min(116%, 112svh); }
+  .deck .hero-copy { inset-block-end: 46px; }
+  .deck .hero-copy h1 { font-size: clamp(25px, 7vw, 38px); }
+  .deck .hero-footer { padding-block: 6px 12px; }
+  .deck .declaration, .deck .hero-link { margin-top: 8px; }
+}
+
+.dive-handoff {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: var(--handoff-opacity, 0);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 14% 77%, #16374b 0%, #0b1c2d 43%, #081321 82%);
+}
+.dive-handoff[data-visible] { visibility: visible; }
+.dive-handoff i {
+  position: absolute;
+  left: 14%;
+  top: 77%;
+  width: 116vmax;
+  height: 57vmax;
+  border: 1px solid #a4ebff6b;
+  border-radius: 50%;
+  box-shadow: 0 0 22px #8fe3ff29, inset 0 0 18px #8fe3ff29;
+  transform: translate(-50%, -50%) scale(calc(.13 + var(--handoff-progress, 0) * .87));
+}
+.dive-handoff i + i { width: 96vmax; height: 45vmax; border-color: #a4ebff3d; }
+[data-revealing] .orbit-nodes button { animation: star-arrive .54s var(--ease) both; }
+[data-revealing] .orbit-nodes button:nth-child(3) { animation-delay: .08s; }
+[data-revealing] .orbit-nodes button:nth-child(4) { animation-delay: .16s; }
+[data-revealing] .orbit-nodes button:nth-child(2) { animation-delay: .24s; }
+[data-revealing] .orbit-projects { animation: star-arrive .66s .18s var(--ease) both; }
+@keyframes star-arrive { from { opacity: 0; transform: translateY(6px); } }

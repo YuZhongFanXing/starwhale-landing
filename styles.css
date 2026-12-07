@@ -145,7 +145,7 @@ button:focus-visible, a:focus-visible {
   background: #0c273c;
 }
 
-.opening[data-motion] { min-height: 223svh; }
+.opening[data-motion] { min-height: 245svh; }
 .pinned {
   position: sticky;
   top: 0;
@@ -163,15 +163,15 @@ button:focus-visible, a:focus-visible {
 .scene {
   overflow: hidden;
   container-type: size;
-  background: #114368;
+  background: linear-gradient(#09416d, #0c476b 53%, #082638 90%);
 }
 .artwork {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max(100cqw, calc(100cqh * 2563 / 1440));
+  width: min(100cqw, calc(100cqh * 2563 / 1440));
   aspect-ratio: 2563 / 1440;
-  transform: translate(-50%, -50%) scale(1.018);
+  transform: translate(-50%, -50%);
   transform-origin: 53% 62%;
 }
 .poster {
@@ -198,7 +198,7 @@ button:focus-visible, a:focus-visible {
   z-index: 2;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(0deg, #071725 0%, rgb(7 23 37 / 68%) 27%, transparent 78%);
+  background: linear-gradient(0deg, #071725 0%, rgb(7 23 37 / 74%) 28%, transparent 80%);
   opacity: var(--scene-exit, 0);
 }
 .scene-shade {
@@ -419,7 +419,7 @@ h1 {
   }
   .wordmark, .track { display: none; }
   .navigation a { padding-inline: clamp(8px, 3.2vw, 12px); }
-  .opening[data-motion] { min-height: 167svh; }
+  .opening[data-motion] { min-height: 218svh; }
   .pinned {
     display: flex;
     height: auto;
@@ -435,14 +435,14 @@ h1 {
     height: 26%;
     pointer-events: none;
     background: linear-gradient(180deg, #0b2135 0%, rgb(9 29 48 / 65%) 58%, #091d30),
-      url("./art/poster-mobile.webp") center bottom / 155% auto no-repeat;
+      url("./art/opening-poster.webp") center bottom / 155% auto no-repeat;
     opacity: .45;
   }
   .scene {
     position: relative;
     flex: none;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 2563 / 1440;
     margin-top: 76px;
   }
   .scene-shade { background: linear-gradient(0deg, #0b263c, transparent 24%); }

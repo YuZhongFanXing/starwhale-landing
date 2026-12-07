@@ -1,5 +1,3 @@
-import { scroll } from 'motion';
-
 const timeline = document.querySelector('.timeline');
 const stage = timeline.querySelector('.timeline-stage');
 const portals = stage.querySelector('.timeline-portals');
@@ -87,8 +85,8 @@ const last = entries.length - 1;
 timeline.style.setProperty('--timeline-stops', String(last));
 let selected = -1;
 let goal = null;
-let unsubscribe;
-let goalTimer;
+let position = 0;
+let travel = 0;
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 function easeStops(position) {
@@ -127,13 +125,24 @@ function render(value) {
   }
 }
 
+function updateScroll() {
+  if (reducedMotion.matches || timeline.hidden || !travel) return;
+  position = clamp(timeline.scrollTop / travel);
+  render(position);
+}
+
+function fitTimeline() {
+  if (timeline.hidden || reducedMotion.matches) return;
+  goal = null;
+  travel = timeline.scrollHeight - timeline.clientHeight;
+  timeline.scrollTo({top: position * travel, behavior: 'instant'});
+  render(position);
+}
+
 function move(step) {
+  if (reducedMotion.matches || !travel) return;
   goal = clamp((goal ?? selected) + step, 0, last);
-  const start = timeline.getBoundingClientRect().top + window.scrollY;
-  const travel = timeline.offsetHeight - stage.offsetHeight;
-  window.scrollTo({ top: start + travel * goal / last, behavior: 'smooth' });
-  clearTimeout(goalTimer);
-  goalTimer = setTimeout(() => { goal = null; }, 900);
+  timeline.scrollTo({top: travel * goal / last, behavior: 'smooth'});
 }
 
 for (const button of [previous, next]) {
@@ -142,29 +151,30 @@ for (const button of [previous, next]) {
   });
 }
 enlarge.addEventListener('click', () => viewOriginal(entries[selected]));
-stage.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+timeline.addEventListener('keydown', event => {
+  if (reducedMotion.matches || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   move(event.key === 'ArrowLeft' ? -1 : 1);
 });
-window.addEventListener('scrollend', () => { goal = null; });
-timeline.addEventListener('wheel', () => { goal = null; }, { passive: true });
+
+timeline.addEventListener('scroll', updateScroll, {passive: true});
+timeline.addEventListener('scrollend', () => { goal = null; });
+for (const type of ['wheel', 'touchstart']) {
+  timeline.addEventListener(type, () => { goal = null; }, {passive: true});
+}
 
 function configure() {
-  unsubscribe?.();
-  unsubscribe = undefined;
-  goal = null;
   timeline.classList.toggle('is-immersive', !reducedMotion.matches);
-  if (reducedMotion.matches) return;
-  render(0);
-  unsubscribe = scroll(render, { target: timeline, offset: ['start start', 'end end'] });
+  if (!reducedMotion.matches) {
+    fitTimeline();
+  } else if (!timeline.hidden) {
+    timeline.scrollTo({top: 0, behavior: 'instant'});
+  }
 }
-reducedMotion.addEventListener('change', configure);
 
-// Redirect the earlier navigation anchor if a saved link still points to it.
-if (location.hash === '#academic') history.replaceState(null, '', '#journey');
+timeline.addEventListener('journey:entry', () => { position = 0; fitTimeline(); });
+timeline.addEventListener('chapter:shown', fitTimeline);
+new ResizeObserver(fitTimeline).observe(timeline);
+reducedMotion.addEventListener('change', configure);
 configure();
-if (location.hash === '#journey') {
-  requestAnimationFrame(() => timeline.scrollIntoView({ behavior: 'instant' }));
-}

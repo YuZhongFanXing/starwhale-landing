@@ -24,7 +24,7 @@ out vec4 finalColor;
 uniform sampler2D uPainting;
 uniform sampler2D uBoy;
 uniform vec4 uBoyBounds;
-uniform vec4 uWaves[8];
+uniform vec4 uWaves[12];
 uniform float uShore;
 uniform float uTime;
 uniform vec3 uTint;
@@ -48,7 +48,7 @@ void main() {
   );
   float crests = 0.0;
 
-  for (int i = 0; i < 8; i++) {
+  for (int i = 0; i < 12; i++) {
     vec4 wave = uWaves[i];
     if (wave.z < 0.0 || wave.z > 2.15) continue;
     vec2 delta = (vArt - wave.xy) * vec2(1.0, 3.8);
@@ -75,7 +75,7 @@ void main() {
 }`;
 
 export function createWater(texture, boyTexture, boy, shoreline) {
-  const waves = new Float32Array(WAVE_COUNT * 4);
+  const waves = new Float32Array((WAVE_COUNT + 4) * 4);
   const started = new Float32Array(WAVE_COUNT).fill(-WAVE_LIFE * 2);
   const tint = new Float32Array([1, 1, 1]);
   const shader = Shader.from({
@@ -85,7 +85,7 @@ export function createWater(texture, boyTexture, boy, shoreline) {
       uBoy: boyTexture.source,
       waterUniforms: {
         uBoyBounds: { value: new Float32Array([boy.x, boy.y, boy.width, boy.height]), type: 'vec4<f32>' },
-        uWaves: { value: waves, type: 'vec4<f32>', size: WAVE_COUNT },
+        uWaves: { value: waves, type: 'vec4<f32>', size: WAVE_COUNT + 4 },
         uShore: { value: shoreline, type: 'f32' },
         uTime: { value: 0, type: 'f32' },
         uTint: { value: tint, type: 'vec3<f32>' },
@@ -111,7 +111,10 @@ export function createWater(texture, boyTexture, boy, shoreline) {
     next = (next + 1) % WAVE_COUNT;
   }
 
-  function update(time, color, night) {
+  function update(time, color, night, contacts, progress) {
+    contacts.forEach(({ x, y, start, strength }, index) => {
+      waves.set([x, y, (progress - start) * 8, strength * 1.7], (WAVE_COUNT + index) * 4);
+    });
     for (let index = 0; index < WAVE_COUNT; index++) waves[index * 4 + 2] = time - started[index];
     tint.set(color);
     uniforms.uTime = time;

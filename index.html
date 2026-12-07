@@ -10,8 +10,7 @@
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./timeline.css">
     <link rel="stylesheet" href="./orbits.css">
-    <link rel="stylesheet" href="./scene-study.css">
-    <script type="module" src="./scene-study.js"></script>
+    <link rel="stylesheet" href="./single-screen.css">
     <script type="module" src="./orbits.js"></script>
     <script type="module" src="./main.js"></script>
     <script type="module" src="./timeline.js"></script>
@@ -19,15 +18,11 @@
   <body>
     <a class="skip-link" href="#projects">跳到正文</a>
     <header class="toolbar">
-      <a class="wordmark" href="#home" aria-label="星辰大海首页">
+      <a class="wordmark" href="#home" aria-label="返回首页">
         <span class="mark" aria-hidden="true"></span>
-        <span>星辰大海</span>
+        <span>返回首页</span>
       </a>
-      <nav class="navigation" aria-label="主页导航">
-        <a href="#projects">灵感创作</a>
-        <a href="#about">了解我</a>
-        <a href="#journey">旅程</a>
-      </nav>
+
       <div class="utilities">
         <button class="utility music" type="button" aria-label="播放《星辰大海》" title="黄霄雲 · 星辰大海">
           <span class="music-icon" aria-hidden="true"></span>
@@ -41,16 +36,20 @@
       <audio id="soundtrack" preload="none" loop></audio>
     </header>
 
-    <main>
-      <section id="home" class="opening" aria-labelledby="hero-title">
+    <main class="deck">
+      <section id="home" class="opening" aria-labelledby="hero-title" tabindex="-1">
         <div class="pinned">
           <div class="scene" aria-hidden="true">
             <div class="artwork">
-                <picture>
-                  <source media="(max-width: 760px)" srcset="./art/poster-mobile.webp">
-                  <img class="poster" src="./art/poster.webp" width="2563" height="1440" fetchpriority="high" alt="">
-                </picture>
+              <img class="poster" src="./art/opening-poster.webp" width="2563" height="1440" fetchpriority="high" alt="">
             </div>
+            <div class="artwork breach-fallback">
+              <img class="poster" src="./art/scene-base.webp" alt="">
+              <div class="breach-clip"><img class="breach-whale" src="./art/whale.webp" alt=""></div>
+              <img class="breach-boy" src="./art/boy.webp" alt="">
+            </div>
+            <div class="artwork breach-foam"><img class="poster" src="./art/whale-splash.jpg" alt=""></div>
+            <div class="artwork resting-whale"><img src="./art/whale.webp" alt=""></div>
             <div class="night"></div>
             <div class="scene-shade"></div>
           </div>
@@ -60,42 +59,39 @@
               <span class="hero-line hero-accent" aria-hidden="true">星辰大海</span>
             </h1>
             <p class="declaration"><span class="declaration-text">向着星辰，继续航行。</span></p>
-            <a class="hero-link" href="#about">了解我 <span class="arrow arrow-right" aria-hidden="true"></span></a>
+            <nav class="home-links" aria-label="首页导航">
+              <a href="#projects" data-dive>灵感创作</a>
+              <a href="#about">了解我</a>
+              <a href="#journey">旅程</a>
+            </nav>
           </div>
           <div class="hero-footer">
-            <a class="scroll-link" href="#projects"><span class="scroll-circle"><span class="arrow arrow-down" aria-hidden="true"></span></span>向下探索</a>
+
             <p class="campus"><span aria-hidden="true"></span>中国科学技术大学 · 新征程</p>
           </div>
         </div>
       </section>
 
+      <div class="dive-handoff" aria-hidden="true"><i></i><i></i></div>
       <div class="orbits">
-        <div class="orbit-tunnel" aria-hidden="true"><i style="--depth:0"></i><i style="--depth:1"></i><i style="--depth:2"></i><i style="--depth:3"></i><i style="--depth:4"></i><i style="--depth:5"></i><i style="--depth:6"></i></div>
+
         <section id="projects" class="orbit-tech" aria-labelledby="projects-title" tabindex="-1">
-          <canvas class="orbit-rail" aria-hidden="true"></canvas>
+
           <header class="orbit-heading"><h2 id="projects-title">灵感创作</h2></header>
-          <div class="scene-study" aria-label="从水面进入星空">
-            <div class="scene-study-stage">
-              <figure class="study-water">
-                <img src="./art/orbits/water-study.webp" alt="校园倒映在水面上">
-                <figcaption>从水面进入星空</figcaption>
-              </figure>
-              <figure class="study-model">
-                <img src="./art/orbits/model-study.webp" alt="Zemax 光学模型的表面网格">
-                <figcaption><a href="https://github.com/YuZhongFanXing/Zemax-agent" target="_blank" rel="noopener">Zemax-agent ↗</a></figcaption>
-              </figure>
-              <figure class="study-stars">
-                <img src="./art/orbits/particles.webp" alt="散布在星核周围的粒子">
-                <figcaption><a href="https://yuzhongfanxing.github.io/particle-universe/" target="_blank" rel="noopener">星辰大海视觉盛宴 ↗</a></figcaption>
-              </figure>
+          <div class="orbit-map">
+            <div class="orbit-nodes" aria-label="选择作品">
+              <button type="button" data-select-project="wechat">排版工作台</button>
+              <button type="button" data-select-project="particles" aria-pressed="true">粒子宇宙</button>
+              <button type="button" data-select-project="zemax">Zemax-agent</button>
+              <button type="button" data-select-project="math">数学资料库</button>
             </div>
-          </div>
-          <div class="orbit-projects">
+            <div class="orbit-projects" aria-live="polite">
 <article class="orbit-card" data-project="wechat">
   <a class="orbit-project" href="https://github.com/YuZhongFanXing/WeChat" target="_blank" rel="noopener">
     <div class="orbit-preview"><img src="./art/orbits/wechat.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true">⌘ Markdown → SVG</span></div>
     <h3>公众号排版工作台 <span aria-hidden="true">↗</span></h3>
     <p>输入 Markdown，生成交互式 SVG 和 CSS，支持多种主题</p>
+    <span class="orbit-open">打开作品 ↗</span>
   </a>
 
 </article>
@@ -104,6 +100,7 @@
     <div class="orbit-preview"><img src="./art/orbits/zemax.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true"></span></div>
     <h3>Zemax-agent <span aria-hidden="true">↗</span></h3>
     <p>输入光学图纸，Agent 自动完成光学建模</p>
+    <span class="orbit-open">打开作品 ↗</span>
   </a>
 
 </article>
@@ -112,6 +109,7 @@
     <div class="orbit-preview"><img src="./art/orbits/math.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true">∫　∇　Σ</span></div>
     <h3>SWJTU-MATH 数学资料库 <span aria-hidden="true">↗</span></h3>
     <p>整理数学学院专业课历年真题，在学院广为流传</p>
+    <span class="orbit-open">打开作品 ↗</span>
   </a>
 
 </article>
@@ -120,24 +118,30 @@
     <div class="orbit-preview"><img src="./art/orbits/particles.webp" alt="" loading="lazy"><span class="orbit-effect" aria-hidden="true"></span><canvas aria-hidden="true"></canvas></div>
     <h3>星辰大海视觉盛宴 <span aria-hidden="true">↗</span></h3>
     <p>3D 粒子模拟宇宙星空，呈现流动、飘散与引力聚集</p>
+    <span class="orbit-open">打开作品 ↗</span>
   </a>
   <a class="orbit-source" href="https://github.com/YuZhongFanXing/particle-universe" target="_blank" rel="noopener">GitHub 源码 ↗</a>
 </article>
-            <a class="orbit-card orbit-hub" href="https://github.com/YuZhongFanXing" rel="noopener" target="_blank"><span>GitHub ↗</span><h3>YuZhongFanXing · 全部灵感仓库</h3></a>
+            </div>
+            <a class="orbit-hub" href="https://github.com/YuZhongFanXing" rel="noopener" target="_blank">YuZhongFanXing · 全部灵感仓库 ↗</a>
           </div>
         </section>
         <section id="about" class="orbit-life" aria-labelledby="about-title" tabindex="-1">
-          <canvas class="orbit-rail" aria-hidden="true"></canvas>
+
           <header class="orbit-heading"><h2 id="about-title">了解我</h2></header>
-          <div class="orbit-life-cards">
-            <article class="orbit-life-card">
-              <div><h3>微信公众号 · 雨中繁星</h3><p>分享 AI 技术，也记录生活。</p></div>
-              <a class="orbit-image" href="./art/orbits/qr.png"><img src="./art/orbits/qr.png" alt="雨中繁星公众号二维码，点击放大" loading="lazy"></a>
-            </article>
-            <article class="orbit-life-card orbit-gallery">
-              <h3>翻跟头</h3><p>侧手翻、前手翻、单手翻、鲤鱼打挺和下腰</p>
-              <div><a class="orbit-image" href="./art/orbits/flip1.jpg"><img src="./art/orbits/flip1.webp" alt="翻跟头照片 1，点击放大" loading="lazy"></a><a class="orbit-image" href="./art/orbits/flip2.jpg"><img src="./art/orbits/flip2.webp" alt="翻跟头照片 2，点击放大" loading="lazy"></a><a class="orbit-image" href="./art/orbits/flip3.jpg"><img src="./art/orbits/flip3.webp" alt="翻跟头照片 3，点击放大" loading="lazy"></a><a class="orbit-image" href="./art/orbits/flip4.jpg"><img src="./art/orbits/flip4.webp" alt="翻跟头照片 4，点击放大" loading="lazy"></a></div>
-            </article>
+          <div class="film-reel" role="group" aria-label="生活胶片">
+            <div class="film-stage" role="group" aria-label="拖动旋转的照片环">
+              <div class="film-track"></div>
+            </div>
+            <div class="film-toolbar">
+              <div class="film-caption" aria-live="polite"></div>
+              <div class="film-actions">
+                <button type="button" data-film-step="-1" aria-label="上一格">‹</button>
+                <button type="button" data-film-preview aria-haspopup="dialog">查看大图</button>
+                <button type="button" data-film-step="1" aria-label="下一格">›</button>
+                <button type="button" data-film-qr aria-haspopup="dialog">公众号二维码</button>
+              </div>
+            </div>
           </div>
         </section>
         <dialog class="orbit-dialog" aria-label="照片预览">
@@ -146,6 +150,7 @@
         </dialog>
       </div>
       <section id="journey" class="timeline" aria-labelledby="journey-title" tabindex="-1">
+        <div class="timeline-track">
         <div class="timeline-stage">
           <div class="timeline-sky" aria-hidden="true"></div>
           <div class="timeline-floor" aria-hidden="true"></div>
@@ -257,6 +262,7 @@
             </div>
           </li>
         </ol>
+        </div>
       </section>
 
       <dialog class="timeline-dialog" aria-labelledby="timeline-image-title">
@@ -270,13 +276,6 @@
         <img alt="">
       </dialog>
 
-      <div class="journey">
-        <div class="journey-inner">
-          <footer class="journey-footer">
-            <a href="#home">返回首页 <span class="arrow arrow-up" aria-hidden="true"></span></a>
-          </footer>
-        </div>
-      </div>
     </main>
   </body>
 </html>
